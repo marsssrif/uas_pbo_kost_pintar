@@ -1,0 +1,201 @@
+@startuml
+title UML Class Diagram - Kost Pintar (Sistem Manajemen Operasional, Tagihan, dan Perawatan Kos)
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+package "kostpintar.model" {
+    abstract class Room {
+        - roomNumber : String
+        - floor : int
+        - baseMonthlyPrice : double
+        - occupied : boolean
+        + {abstract} calculateMonthlyRent() : double
+        + {abstract} getRoomType() : String
+        + {abstract} getIncludedFacilities() : String
+        + getSummary() : String
+    }
+
+    class StandardRoom {
+        - includeFan : boolean
+        + calculateMonthlyRent() : double
+        + getRoomType() : String
+        + getIncludedFacilities() : String
+    }
+
+    class DeluxeRoom {
+        - acMaintenanceFee : double
+        + calculateMonthlyRent() : double
+        + getRoomType() : String
+        + getIncludedFacilities() : String
+    }
+
+    class VIPRoom {
+        - hasBalcony : boolean
+        - premiumServiceFee : double
+        + calculateMonthlyRent() : double
+        + getRoomType() : String
+        + getIncludedFacilities() : String
+    }
+
+    abstract class User {
+        - userId : String
+        - name : String
+        - phone : String
+        + {abstract} getRole() : String
+        + getProfileSummary() : String
+    }
+
+    class Tenant {
+        - originCity : String
+        - emergencyContact : String
+        + getRole() : String
+        + onTicketStatusUpdated(ticket, oldStatus, newStatus) : void
+    }
+
+    class Owner {
+        - propertyName : String
+        + getRole() : String
+        + onTicketStatusUpdated(ticket, oldStatus, newStatus) : void
+    }
+
+    class Technician {
+        - specialty : String
+        + getRole() : String
+    }
+
+    class BoardingHouse {
+        - name : String
+        - address : String
+        - rooms : List<Room>
+        + addRoom(room : Room) : void
+        + getAvailableRooms() : List<Room>
+        + findRoomByNumber(roomNumber : String) : Room
+    }
+
+    class LeaseContract {
+        - contractId : String
+        - tenant : Tenant
+        - room : Room
+        - startDate : LocalDate
+        - durationMonths : int
+        - active : boolean
+        + terminate() : void
+    }
+
+    class MonthlyInvoice {
+        - invoiceId : String
+        - contract : LeaseContract
+        - billingMonth : String
+        - items : List<InvoiceItem>
+        - paid : boolean
+        + addItem(description : String, amount : double) : void
+        + calculateTotal() : double
+        + markAsPaid(methodName : String) : void
+    }
+
+    class InvoiceItem {
+        - description : String
+        - amount : double
+    }
+
+    class MaintenanceTicket {
+        - ticketId : String
+        - room : Room
+        - reporter : Tenant
+        - assignedTechnician : Technician
+        - issueDescription : String
+        - status : String
+        - observers : List<TicketObserver>
+        + addObserver(observer : TicketObserver) : void
+        + updateStatus(newStatus : String) : void
+    }
+}
+
+package "kostpintar.pattern" {
+    interface UtilityBillingStrategy {
+        + calculateUtilityCost(electricityKwh : int, waterCubicMeters : int) : double
+        + getStrategyName() : String
+    }
+
+    class FlatUtilityStrategy {
+        - fixedMonthlyFee : double
+        + calculateUtilityCost(electricityKwh : int, waterCubicMeters : int) : double
+    }
+
+    class MeteredUtilityStrategy {
+        - ratePerKwh : double
+        - ratePerCubicMeter : double
+        + calculateUtilityCost(electricityKwh : int, waterCubicMeters : int) : double
+    }
+
+    interface PaymentMethod {
+        + pay(amount : double) : boolean
+        + getMethodName() : String
+    }
+
+    class CashPayment
+    class QrisPayment
+    class BankTransferPayment
+
+    interface TicketObserver {
+        + onTicketStatusUpdated(ticket : MaintenanceTicket, oldStatus : String, newStatus : String) : void
+    }
+
+    class RoomFactory {
+        + {static} createRoom(type : String, roomNumber : String, floor : int, basePrice : double) : Room
+    }
+}
+
+package "kostpintar.service" {
+    class KostManagementService {
+        - boardingHouse : BoardingHouse
+        - owner : Owner
+        - tenants : List<Tenant>
+        - technicians : List<Technician>
+        - contracts : List<LeaseContract>
+        - invoices : List<MonthlyInvoice>
+        - tickets : List<MaintenanceTicket>
+        + checkInTenant(...) : LeaseContract
+        + checkOutContract(...) : void
+        + generateMonthlyInvoice(...) : MonthlyInvoice
+        + processInvoicePayment(...) : boolean
+        + createMaintenanceTicket(...) : MaintenanceTicket
+        + startTicketRepair(...) : void
+        + resolveTicket(...) : void
+        + demonstrateDynamicDispatch() : void
+    }
+}
+
+Room <|-- StandardRoom
+Room <|-- DeluxeRoom
+Room <|-- VIPRoom
+
+User <|-- Tenant
+User <|-- Owner
+User <|-- Technician
+
+TicketObserver <|.. Tenant
+TicketObserver <|.. Owner
+
+UtilityBillingStrategy <|.. FlatUtilityStrategy
+UtilityBillingStrategy <|.. MeteredUtilityStrategy
+
+PaymentMethod <|.. CashPayment
+PaymentMethod <|.. QrisPayment
+PaymentMethod <|.. BankTransferPayment
+
+BoardingHouse "1" *-- "1..*" Room : composition
+MonthlyInvoice "1" *-- "1..*" InvoiceItem : composition
+LeaseContract "0..*" o-- "1" Tenant : aggregation
+LeaseContract "0..*" o-- "1" Room : aggregation
+MonthlyInvoice "0..*" o-- "1" LeaseContract : aggregation
+
+MaintenanceTicket "0..*" --> "1" Room : association
+MaintenanceTicket "0..*" --> "1" Tenant : reporter
+MaintenanceTicket "0..*" --> "0..1" Technician : assigned
+MaintenanceTicket "1" o-- "0..*" TicketObserver : notifies
+
+KostManagementService ..> UtilityBillingStrategy : dependency
+KostManagementService ..> PaymentMethod : dependency
+RoomFactory ..> Room : creates
+@enduml
