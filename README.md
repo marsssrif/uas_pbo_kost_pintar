@@ -4,7 +4,7 @@ Aplikasi Java Command Line Interface (CLI) untuk Ujian Akhir Semester (UAS) **Pr
 
 - **Nama:** Marsha Rifky Febriansyah
 - **NRP:** `3125600031`
-- **Kelas / Program Studi:** 2 D4 Teknik Informatika A
+- **Kelas / Program Studi:** 2 D4 Teknik Informatika B
 
 ---
 
