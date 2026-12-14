@@ -8,10 +8,23 @@
 ![OOP](https://img.shields.io/badge/Paradigm-OOP%20%26%20Dynamic%20Dispatch-1F3864?style=for-the-badge)
 ![Design Patterns](https://img.shields.io/badge/Design%20Patterns-Strategy%20%7C%20Observer%20%7C%20Factory-2E5090?style=for-the-badge)
 ![PENS](https://img.shields.io/badge/PENS-D4%20Teknik%20Informatika-0F766E?style=for-the-badge)
+[![YouTube Demo](https://img.shields.io/badge/YouTube-Video%20Demo-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/sg1s9BzORPo)
 
 **Aplikasi CLI Java untuk Proyek UAS Praktikum Pemrograman Berbasis Objek**  
 *Marsha Rifky Febriansyah (`3125600031`) • 2 D4 Teknik Informatika B • Politeknik Elektronika Negeri Surabaya (PENS)*
 
+</div>
+
+<img src="docs/divider.svg" width="100%" />
+
+## Video Demo (YouTube)
+
+<div align="center">
+  <a href="https://youtu.be/sg1s9BzORPo" target="_blank">
+    <img src="docs/youtube_demo.svg" alt="Tonton Video Demo Kost Pintar di YouTube" width="540" />
+  </a>
+  <br/>
+  <sub>Klik logo di atas atau buka langsung: <a href="https://youtu.be/sg1s9BzORPo">https://youtu.be/sg1s9BzORPo</a></sub>
 </div>
 
 <img src="docs/divider.svg" width="100%" />
@@ -68,6 +81,7 @@ uas_pbo_kost_pintar/
 ├── docs/
 │   ├── banner.svg
 │   ├── divider.svg
+│   ├── youtube_demo.svg
 │   ├── demo_cli.gif
 │   ├── UML_Class_Diagram_Kost_Pintar.png
 │   └── uml_class_diagram.puml

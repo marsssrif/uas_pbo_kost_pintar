@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 104" width="560" height="104">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1E1B2E"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <radialGradient id="ytGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF0000" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FF0000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ytBtnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF2E2E"/>
+      <stop offset="100%" stop-color="#CC0000"/>
+    </linearGradient>
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="558" height="102" rx="13"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .glowPulse {
+      animation: glow 2s ease-in-out infinite;
+      transform-origin: 62px 52px;
+    }
+    .playBounce {
+      animation: bounce 1.8s ease-in-out infinite;
+      transform-origin: 62px 52px;
+    }
+    .sweep {
+      animation: sweepAnim 3.6s ease-in-out infinite;
+    }
+    .liveDot {
+      animation: dotPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    @keyframes sweepAnim {
+      0% { transform: translateX(-220px); }
+      60%, 100% { transform: translateX(640px); }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+  </style>
+
+  <!-- Card Container -->
+  <rect width="560" height="104" rx="14" fill="url(#cardBg)"/>
+  <rect x="1" y="1" width="558" height="102" rx="13" fill="none" stroke="#EF4444" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Shimmer Sweep -->
+  <g clip-path="url(#cardClip)">
+    <rect class="sweep" x="0" y="0" width="160" height="104" fill="url(#sweepGrad)" transform="skewX(-20)"/>
+  </g>
+
+  <!-- Animated Red Glow behind YouTube Icon -->
+  <circle class="glowPulse" cx="62" cy="52" r="40" fill="url(#ytGlow)"/>
+
+  <!-- YouTube Logo Rounded Rectangle -->
+  <rect x="26" y="27" width="72" height="50" rx="13" fill="url(#ytBtnGrad)" stroke="#FF7070" stroke-opacity="0.4" stroke-width="1"/>
+
+  <!-- Animated White Play Triangle -->
+  <polygon class="playBounce" points="54,39 54,65 76,52" fill="#FFFFFF"/>
+
+  <!-- Text Content -->
+  <circle class="liveDot" cx="124" cy="31" r="4" fill="#FF4444"/>
+  <text x="135" y="35" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#FCA5A5" letter-spacing="1.1">
+    VIDEO DEMONSTRASI PROYEK UAS
+  </text>
+  <text x="118" y="61" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC">
+    Tonton Video Demo di YouTube
+  </text>
+  <text x="118" y="83" font-family="Consolas, Courier New, monospace" font-size="12.5" fill="#94A3B8">
+    Kost Pintar — UAS Praktikum PBO • youtu.be/sg1s9BzORPo
+  </text>
+
+  <!-- Right Chevron Pill -->
+  <rect x="494" y="35" width="44" height="34" rx="10" fill="#EF4444" fill-opacity="0.16" stroke="#EF4444" stroke-opacity="0.45" stroke-width="1"/>
+  <polyline points="512,44 521,52 512,60" fill="none" stroke="#FCA5A5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
